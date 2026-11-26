@@ -53,6 +53,20 @@ id | name | age
 python server.py
 ```
 
+通用 MCP 客户端配置（mcpServers JSON，Claude Desktop / Cherry Studio / Trae 等通用）：
+
+```json
+{
+  "mcpServers": {
+    "sqlite-query": {
+      "command": "python",
+      "args": ["server.py"],
+      "transport": "stdio"
+    }
+  }
+}
+```
+
 接入 MCP 客户端（以 `langchain-mcp-adapters` 的 `MultiServerMCPClient` 为例）：
 
 ```python
