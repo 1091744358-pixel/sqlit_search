@@ -1,5 +1,7 @@
 # SQLite 只读查询 MCP 服务器
 
+## 项目简介
+
 基于官方 `mcp` SDK（FastMCP）实现的最简 MCP 服务器，只暴露一个 `query` 工具：让 Agent 或任意 MCP 客户端对指定 SQLite 数据库执行**只读 SELECT 查询**，并返回对齐的文本表格结果。
 
 ## 项目结构
@@ -43,7 +45,7 @@ id | name | age
 2. **语句级**：只放行 `SELECT` 开头的语句，INSERT / UPDATE / DELETE 等一律返回提示并拒绝执行
 3. **资源级**：单次最多返回 50 行，避免超大结果集撑爆模型上下文
 
-## 运行与接入
+## 部署指南
 
 单独启动（stdio 模式，启动后静默等待协议消息属正常现象）：
 
@@ -80,3 +82,4 @@ tools = await client.get_tools()
 ## chatmcp.yaml
 
 市场/客户端的描述文件，记录服务器名称（`sqlit_search`）、作者与仓库地址（`1091744358-pixel/sqlit_search`）、`query` 工具的参数说明以及 stdio 安装方式，内容与 server.py 保持同步，发布或修改工具时记得一并更新。
+# 标题
