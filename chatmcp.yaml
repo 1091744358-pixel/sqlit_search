@@ -1,0 +1,19 @@
+# ChatMCP 服务器描述文件
+name: sqlit_search
+display_name: SQLite Search
+description: 只读查询 SQLite 数据库的 MCP 服务器，仅暴露一个 query 工具，db_path 参数支持任意 .db 文件，内置只读连接、SELECT 白名单、50 行上限三层安全防护。
+author: https://github.com/1091744358-pixel/sqlit_search
+repository: https://github.com/1091744358-pixel/sqlit_search
+license: MIT
+language: python
+transport: stdio
+install:
+  command: python
+  args:
+    - server.py
+tools:
+  - name: query
+    description: 对指定的 SQLite 数据库执行只读 SELECT 查询并返回结果表格。db_path 为 .db 文件的完整路径，sql 必须以 SELECT 开头，最多返回 50 行。
+    params:
+      db_path: .db 数据库文件的完整路径
+      sql: 只读 SELECT 查询语句
